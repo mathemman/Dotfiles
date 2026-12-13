@@ -1,12 +1,20 @@
+-- NvimTree requirements
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+vim.opt.termguicolors = true
+
 -- Package Installation
 vim.pack.add ({ 
   { src = 'https://github.com/catppuccin/nvim' },
   { src = 'https://github.com/neovim/nvim-lspconfig' },
   { src = 'https://github.com/mason-org/mason.nvim' },
+  { src = 'https://github.com/nvim-tree/nvim-web-devicons' },
+  { src = 'https://github.com/nvim-tree/nvim-tree.lua' },
 })
 
 -- Require files & package set-ups
 require("mason").setup()
+require("nvim-tree").setup()
 
 -- Configure filetypes to resolve warnings in vim.lsp
 vim.filetype.add({
