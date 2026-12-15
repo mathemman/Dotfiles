@@ -15,44 +15,44 @@ combination can be used in 'Normal' mode unless otherwise stated.
 
 | Action | Mapping |
 | --- | --- |
-| Save buffer | <leader> + s |
-| Quit buffer | <leader> + q |
-| Open new buffer | <leader + o |
-| Open new vertical buffer | <leader> + d |
-| Open new horizontal buffer | <leader> + Shift + d |
-| Delete current buffer | <leader> + w |
-| Focus to first buffer | <leader> + a |
-| Focus to last buffer | <leader> + e |
+| Save buffer | `<leader> + s` |
+| Quit buffer | `<leader> + q` |
+| Open new buffer | `<leader + o` |
+| Open new vertical buffer | `<leader> + d` |
+| Open new horizontal buffer | `<leader> + Shift + d` |
+| Delete current buffer | `<leader> + w` |
+| Focus to first buffer | `<leader> + a` |
+| Focus to last buffer | `<leader> + e` |
 
 ### Windows
 
 | Action | Mapping |
 | --- | --- |
-| Jump to left window | <leader> + h |
-| Jump to right window | <leader> + l |
-| Jump to upper window | <leader> + k |
-| Jump to lower window | <leader> + j |
-| Iterate windows | <leader> + Tab |
-| Increase window height | Shift + Up |
-| Decrease window height | Shift + Down |
-| Increase window width | Shift + Right |
-| Decrease window width | Shift + Left |
-| Equalize open windows | <leader> + w + e |
+| Jump to left window | `<leader> + h` |
+| Jump to right window | `<leader> + l` |
+| Jump to upper window | `<leader> + k` |
+| Jump to lower window | `<leader> + j` |
+| Iterate windows | `<leader> + Tab` |
+| Increase window height | `Shift + Up` |
+| Decrease window height | `Shift + Down` |
+| Increase window width | `Shift + Right` |
+| Decrease window width | `Shift + Left` |
+| Equalize open windows | `<leader> + w + e` |
 
 ### Filetree
 
 | Action | Mapping |
 | --- | --- |
-| Toggle filetree | <leader> + b |
-| Focus on filetree | <leader> + r |
-| More filetree commands | g + ? |
+| Toggle filetree | `<leader> + b` |
+| Focus on filetree | `<leader> + r` |
+| More filetree commands | `g + ?` |
 
 ### Terminal
 
 | Action | Mapping |
 | --- | --- |
-| Create horizontal terminal (current buffer path) | <leader> + t + h |
-| Create vertical terminal (current buffer path) | <leader> + t + v |
-| Kill open terminal (requires focus on terminal) | <leader> + t + k |
-| Escape from terminal to normal mode (requires terminal mode first) | Esc |
+| Create horizontal terminal (current buffer path) | `<leader> + t + h` |
+| Create vertical terminal (current buffer path) | `<leader> + t + v` |
+| Kill open terminal (requires focus on terminal) | `<leader> + t + k` |
+| Escape from terminal to normal mode (requires terminal mode first) | `Esc` |
 
