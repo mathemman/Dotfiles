@@ -56,3 +56,11 @@ combination can be used in 'Normal' mode unless otherwise stated.
 | Kill open terminal (requires focus on terminal) | `<leader> + t + k` |
 | Escape from terminal to normal mode (requires terminal mode first) | `Esc` |
 
+### Telescope
+
+| Action | Mapping |
+| --- | --- |
+| Find files | `<leader> + f + f` |
+| Find words in files | `<leader> + f + g` |
+| Find buffers | `<leader> + f + b` |
+| Find previously opened files | `<leader> + f + r` |

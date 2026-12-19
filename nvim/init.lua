@@ -11,11 +11,22 @@ vim.pack.add ({
   { src = 'https://github.com/nvim-tree/nvim-web-devicons' },
   { src = 'https://github.com/nvim-tree/nvim-tree.lua' },
   { src = 'https://github.com/nvim-lualine/lualine.nvim' },
+  { src = "https://github.com/nvim-lua/plenary.nvim" },
+  { src = "https://github.com/nvim-telescope/telescope.nvim" },
 })
 
 -- Require files & package set-ups
 require("mason").setup()
 require("nvim-tree").setup()
+require("telescope").setup({
+    defaults = {
+        file_ignore_patterns = {
+            "node_modules",
+            ".git/",
+        },
+    },
+})
+local builtin = require("telescope.builtin")
 
 -- Configure filetypes to resolve warnings in vim.lsp
 vim.filetype.add({
@@ -76,14 +87,17 @@ vim.opt.smartindent = true -- smart indenting
 vim.opt.smarttab = true -- smart tabbing
 vim.bo.shiftwidth = 2 -- number of spaces to indent the code
 
-vim.opt.whichwrap:append("<,>,h,l")
+vim.opt.whichwrap:append("<,>,h,l") -- Move to next/previous line using normal commands
 
 -- Key bindings
+
+-- Generic mappings
 vim.g.mapleader = ' ' -- New leader (space)
 
 vim.keymap.set('n', '<leader>s', ':w<CR>') -- Save
 vim.keymap.set('n', '<leader>q', ':q<CR>') -- Quit
 
+-- Buffer control
 vim.keymap.set('n', '<leader>o', ':enew<CR>') -- Open new empty buffer
 vim.keymap.set('n', '<leader>d', ':vnew<CR>') -- New empty vertical buffer
 vim.keymap.set('n', '<leader><S-d>', ':new<CR>') -- New empty horizontal buffer
@@ -91,6 +105,7 @@ vim.keymap.set('n', '<leader>w', ':bd<CR>') -- Delete current buffer
 vim.keymap.set('n', '<leader>a', ':bfirst<CR>') -- Jump to first buffer
 vim.keymap.set('n', '<leader>e', ':blast<CR>') -- Jump to last buffer
 
+-- Window control
 vim.keymap.set('n', '<leader>h', '<C-w>h<CR>') -- Jump to left window
 vim.keymap.set('n', '<leader>k', '<C-w>k<CR>') -- Jump to upper window
 vim.keymap.set('n', '<leader>j', '<C-w>j<CR>') -- Jump to lower window
@@ -103,9 +118,11 @@ vim.keymap.set('n', '<S-Left>', ':vertical resize -2<CR>') -- Decrease window ve
 vim.keymap.set('n', '<S-Right>', ':vertical resize +2<CR>') -- Increase window vertical size
 vim.keymap.set("n", "<leader>we", function() vim.cmd("wincmd =") end ) -- Make all windows equal size
 
+-- File Tree
 vim.keymap.set('n', '<leader>b', ':NvimTreeToggle<CR>') -- Toogle filetree
 vim.keymap.set('n', '<leader>r', ':NvimTreeFocus<CR>') -- Focus on filetree
 
+-- Terminal
 vim.keymap.set('n', '<leader>th', function()
   vim.cmd('belowright split') 
   vim.cmd("lcd " .. vim.fn.fnameescape(vim.fn.expand("%:p:h"))) 
@@ -116,6 +133,13 @@ vim.keymap.set('n', '<leader>tv', function()
   vim.cmd('terminal') end ) -- Create vertical terminal in current buffer's path
 vim.keymap.set('n', '<leader>tk', function() vim.cmd('bd!') end ) -- Kill the terminal
 vim.keymap.set('t', '<Esc>', [[<C-\><C-n>]]) -- Escape while in terminal mode
+
+-- Telescope
+vim.keymap.set("n", "<leader>ff", builtin.find_files) -- File search
+vim.keymap.set("n", "<leader>fg", builtin.live_grep) -- Word search across files
+vim.keymap.set("n", "<leader>fb", builtin.buffers) -- Find buffers
+vim.keymap.set("n", "<leader>fh", builtin.help_tags) -- Show help documentation
+vim.keymap.set("n", "<leader>fr", builtin.oldfiles) -- Show previously opened files
 
 
 -- Lualine bubbles setup (status bar)
